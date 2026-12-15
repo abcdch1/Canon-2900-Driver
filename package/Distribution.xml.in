@@ -3,8 +3,8 @@
     <title>Canon LBP2900</title>
     <organization>org.opencapt.lbp2900.macos</organization>
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
-    <allowed-os-versions><os-version min="15.0"/></allowed-os-versions>
-    <options customize="always" require-scripts="false" hostArchitectures="arm64"/>
+    <allowed-os-versions><os-version min="13.0"/></allowed-os-versions>
+    <options customize="always" require-scripts="false" hostArchitectures="arm64,x86_64"/>
     <welcome file="welcome.html"/>
     <license file="license.txt"/>
     <conclusion file="conclusion.html"/>

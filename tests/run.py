@@ -31,8 +31,22 @@ def log(message):
     logs.append(message)
     print(message, flush=True)
 
+# AddressSanitizer hangs before main() with some macOS and Command Line Tools
+# combinations (seen on macOS 27.2 with the macOS 26.1 SDK). Probe it, and
+# fall back to UndefinedBehaviorSanitizer alone rather than hang the suite.
+sanitizers = "address,undefined"
+probe = out / "asan-probe"
+(out / "asan-probe.c").write_text("int main(void) { return 0; }\n")
+subprocess.run(["/usr/bin/clang", "-arch", "arm64", "-fsanitize=address", out / "asan-probe.c",
+                "-o", probe], check=True, capture_output=True)
+try:
+    subprocess.run([probe], check=True, capture_output=True, timeout=10)
+except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+    sanitizers = "undefined"
+    log("Sanitizers: AddressSanitizer does not start on this macOS/toolchain; using UndefinedBehaviorSanitizer only")
+
 cc = ["/usr/bin/clang", "-arch", "arm64", "-std=c99", "-O1", "-g",
-      "-D_DARWIN_C_SOURCE", "-fsanitize=address,undefined", "-I", src]
+      "-D_DARWIN_C_SOURCE", "-fsanitize=" + sanitizers, "-I", src]
 run(cc + [root / "tests/compressor.c", src / "hiscoa-compress.c", src / "hiscoa-common.c",
           root / "third_party/captdriver/tests/hiscoa-decompress.c", "-o", out / "compressor"])
 log(run([out / "compressor"]).stdout.decode().strip())
@@ -322,7 +336,7 @@ log("Physical printing: NOT TESTED. No package was installed and no printer job 
 (out / "RESULTS.json").write_text(json.dumps({
     "filter_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
     "ppd_sha256": hashlib.sha256((root / "build/arm64/Canon-LBP2900-OpenCAPT.ppd").read_bytes()).hexdigest(),
-    "sanitizers": ["address", "undefined"],
+    "sanitizers": sanitizers.split(","),
     "result": "passed",
     "physical_printing": "not tested",
 }, indent=2) + "\n")

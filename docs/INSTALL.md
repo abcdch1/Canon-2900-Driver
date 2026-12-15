@@ -1,6 +1,6 @@
 # Cài driver Canon LBP2900
 
-Gói v0.1.10 dành cho **Mac Apple Silicon chạy macOS 15, 26 hoặc 27** và **Canon LBP2900 thường**, nối USB trực tiếp. Từ v0.1.4, bộ cài nhận macOS 15 (Sequoia) và hai binary yêu cầu tối thiểu macOS 15.0. Bản này giữ phiên USB giữa các lệnh in; bộ kiểm thử tự động với máy in mô phỏng đã chạy trên macOS 15.7.9 và 27.0.1. Từ v0.1.5, driver tự giải phóng lệnh in bị bỏ dở gây lỗi `CAPT: ReserveUnit failed (0x8c)`.
+Gói v0.1.11 dành cho **Mac chạy macOS 13 đến 27, Apple Silicon hoặc Intel** (Mac Intel và macOS 13, 14 đang thử nghiệm) và **Canon LBP2900 thường**, nối USB trực tiếp. Từ v0.1.4, bộ cài nhận macOS 15 (Sequoia) và hai binary yêu cầu tối thiểu macOS 15.0. Bản này giữ phiên USB giữa các lệnh in; bộ kiểm thử tự động với máy in mô phỏng đã chạy trên macOS 15.7.9 và 27.0.1. Từ v0.1.5, driver tự giải phóng lệnh in bị bỏ dở gây lỗi `CAPT: ReserveUnit failed (0x8c)`.
 
 ## Cài đặt
 
@@ -18,10 +18,10 @@ sudo /usr/sbin/installer -pkg './Canon-LBP2900-ML-0.1.10.pkg' -target /
 
 macOS hỏi mật khẩu quản trị khi cài driver. Để đối chiếu checksum, chạy `shasum -a 256 Canon-LBP2900-ML-0.1.10.pkg` từ thư mục chứa file tải về và so với [SHA256SUMS của bản phát hành](https://github.com/abcdch1/Canon-2900-Driver/releases/download/v0.1.10/SHA256SUMS).
 
-Bản thử nghiệm v0.1.10 tự build bằng `make release` nằm trong `dist` với tên `Canon-LBP2900-OpenCAPT-macOS15-27-arm64-0.1.10.pkg`. Chờ hàng đợi in xong rồi cài đè lên bản cũ. Bản tự build chưa ký Developer ID và chưa notarize. Có thể cài qua Terminal từ thư mục chứa file.
+Bản thử nghiệm v0.1.10 tự build bằng `make release` nằm trong `dist` với tên `Canon-LBP2900-OpenCAPT-macOS13-27-universal-0.1.10.pkg`. Chờ hàng đợi in xong rồi cài đè lên bản cũ. Bản tự build chưa ký Developer ID và chưa notarize. Có thể cài qua Terminal từ thư mục chứa file.
 
 ```sh
-sudo /usr/sbin/installer -pkg './Canon-LBP2900-OpenCAPT-macOS15-27-arm64-0.1.10.pkg' -target /
+sudo /usr/sbin/installer -pkg './Canon-LBP2900-OpenCAPT-macOS13-27-universal-0.1.10.pkg' -target /
 ```
 
 Không cần tắt Gatekeeper/SIP toàn hệ thống hoặc cài bộ Canon LBP3000 trước.

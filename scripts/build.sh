@@ -6,11 +6,11 @@ OUT="$PROJECT_DIR/build/arm64"
 SRC="$PROJECT_DIR/third_party/captdriver/src"
 VERSION="$(/usr/bin/tr -d '[:space:]' < "$PROJECT_DIR/VERSION")"
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
-export MACOSX_DEPLOYMENT_TARGET=15.0
+export MACOSX_DEPLOYMENT_TARGET=13.0
 export COPYFILE_DISABLE=1
 
 if [ "$(uname -m)" != arm64 ]; then
-    echo "This release is built for Apple Silicon (arm64)." >&2
+    echo "Build on an Apple Silicon Mac; the result runs on Apple Silicon and Intel." >&2
     exit 1
 fi
 . "$PROJECT_DIR/sources.lock"
@@ -24,8 +24,8 @@ done
 mkdir -p "$OUT"
 rm -f "$OUT/canon2900-rastertocapt" "$OUT/canon2900usb" \
     "$OUT/Canon-LBP2900-OpenCAPT.ppd" "$OUT/BUILD-MANIFEST.json"
-echo "Building the native CAPT filter (deployment target macOS 15.0)..."
-clang -arch arm64 -mmacosx-version-min=15.0 -std=c99 -O2 -Wall -Wextra \
+echo "Building the native CAPT filter (arm64 and x86_64, deployment target macOS 13.0)..."
+clang -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 -std=c99 -O2 -Wall -Wextra \
     -D_DARWIN_C_SOURCE -I"$SRC" \
     "$SRC/rastertocapt.c" "$SRC/capt-command.c" "$SRC/capt-status.c" \
     "$SRC/generic-ops.c" "$SRC/printer.c" "$SRC/paper.c" \
@@ -51,8 +51,9 @@ if ! (
     cd "$TASK_BUILD/cups"
     ./configure --prefix="$TASK_BUILD/stage" --with-components=libcups \
         --with-tls=no --with-dnssd=no --disable-dbus --disable-libusb \
-        CC=/usr/bin/clang CFLAGS='-arch arm64 -mmacosx-version-min=15.0 -O2' \
-        LDFLAGS='-arch arm64 -mmacosx-version-min=15.0' &&
+        --with-archflags='-arch arm64 -arch x86_64' \
+        CC=/usr/bin/clang CFLAGS='-mmacosx-version-min=13.0 -O2' \
+        LDFLAGS='-mmacosx-version-min=13.0' &&
     make -C cups -j"$JOBS" libcups.a libcups.2.dylib &&
     make -C backend -j"$JOBS" usb
 ) >"$OUT/backend-build.log" 2>&1; then

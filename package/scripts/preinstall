@@ -3,13 +3,9 @@ set -eu
 
 PKG_ID=org.opencapt.lbp2900.macos
 QUEUE=Canon_LBP2900_OpenCAPT
-if [ "$(/usr/bin/uname -m)" != arm64 ]; then
-    echo "This package requires a Mac with Apple Silicon." >&2
-    exit 1
-fi
 case "$(/usr/bin/sw_vers -productVersion | /usr/bin/cut -d . -f 1)" in
-    15|26|27) ;;
-    *) echo "This experimental package targets macOS 15, 26 and 27." >&2; exit 1 ;;
+    13|14|15|26|27) ;;
+    *) echo "This experimental package targets macOS 13, 14, 15, 26 and 27." >&2; exit 1 ;;
 esac
 
 if /usr/bin/lpstat -p "$QUEUE" >/dev/null 2>&1; then

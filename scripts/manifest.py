@@ -9,8 +9,8 @@ out = root / "build/arm64"
 files = ["canon2900-rastertocapt", "canon2900usb", "Canon-LBP2900-OpenCAPT.ppd"]
 manifest = {
     "version": (root / "VERSION").read_text().strip(),
-    "architecture": "arm64",
-    "deployment_target": "15.0",
+    "architecture": "arm64 x86_64",
+    "deployment_target": "13.0",
     "target_macos": [15, 26, 27],
     "release_status": "experimental; physical printing not verified for this build",
     "build_host_macos": subprocess.check_output(["/usr/bin/sw_vers", "-productVersion"], text=True).strip(),

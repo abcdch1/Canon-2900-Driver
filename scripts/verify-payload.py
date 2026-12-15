@@ -15,7 +15,7 @@ root = expanded / "OpenCAPT-component.pkg/Payload"
 support = root / "Library/Application Support/Canon LBP2900 OpenCAPT"
 manifest = json.loads((support / "BUILD-MANIFEST.json").read_text())
 version = (project / "VERSION").read_text().strip()
-assert manifest["version"] == version and manifest["deployment_target"] == "15.0"
+assert manifest["version"] == version and manifest["deployment_target"] == "13.0"
 paths = {
     "canon2900-rastertocapt": "usr/libexec/cups/filter/canon2900-rastertocapt",
     "canon2900usb": "usr/libexec/cups/backend/canon2900usb",
@@ -28,19 +28,23 @@ for name, relative in paths.items():
     if name.endswith(".ppd"):
         continue
     assert (path.stat().st_mode & 0o777) == 0o555, name
-    assert subprocess.check_output(["/usr/bin/lipo", "-archs", str(path)], text=True).strip() == "arm64"
+    assert subprocess.check_output(["/usr/bin/lipo", "-archs", str(path)], text=True).split() == ["x86_64", "arm64"]
     subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(path)], check=True)
     if manifest.get("signing"):
         details = subprocess.run(["/usr/bin/codesign", "--display", "--verbose=4", str(path)],
                                  capture_output=True, text=True, check=True).stderr
         assert "Authority=" + manifest["signing"]["developer_id_application"] in details, name
         assert "(runtime)" in details and "Timestamp=" in details, name
-    lines = subprocess.check_output(["/usr/bin/otool", "-L", str(path)], text=True).splitlines()[1:]
+    # A universal binary lists its libraries once per architecture, each list
+    # after a header line; the libraries are the tab-indented lines.
+    lines = [line for line in subprocess.check_output(["/usr/bin/otool", "-arch", "all", "-L", str(path)],
+                                                      text=True).splitlines() if line.startswith("\t")]
     dependencies = [line.strip().split(" (", 1)[0] for line in lines]
     assert "/usr/lib/libcups.2.dylib" in dependencies, name
     assert all(p.startswith(("/usr/lib/", "/System/Library/Frameworks/")) for p in dependencies), dependencies
-    minimum = subprocess.check_output(["/usr/bin/vtool", "-show-build", str(path)], text=True)
-    assert "minos 15.0" in minimum, minimum
+    for arch in ["arm64", "x86_64"]:
+        minimum = subprocess.check_output(["/usr/bin/vtool", "-arch", arch, "-show-build", str(path)], text=True)
+        assert "minos 13.0" in minimum, (arch, minimum)
 
 dist = pathlib.Path(os.environ.get("OPENCAPT_DIST_DIR", str(project / "dist")))
 with tarfile.open(dist / ("Canon-LBP2900-OpenCAPT-" + version + "-source.tar.gz")) as archive:
@@ -109,4 +113,4 @@ for needle in ['selected="!choices.airprint.selected"', "AirPrint-on.pkg", "AirP
                "Language-vi.pkg", "Language-en.pkg"]:
     assert needle in distribution, needle
 assert not any(path.name.startswith("._") for path in expanded.rglob("*"))
-print("Payload verified: ARM64, min macOS 15.0, signatures, system libraries, exact files, scripts and corresponding source.")
+print("Payload verified: ARM64 and x86_64, min macOS 13.0, signatures, system libraries, exact files, scripts and corresponding source.")

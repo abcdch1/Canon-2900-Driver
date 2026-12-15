@@ -1,6 +1,6 @@
 # Canon 2900 Driver - MacLife
 
-Driver cho máy in **Canon LBP2900** cắm USB trực tiếp vào **Mac Apple Silicon (M1, M2, M3, M4…) chạy macOS 15, 26 hoặc 27**.
+Driver cho máy in **Canon LBP2900** cắm USB trực tiếp vào **Mac chạy macOS 13 đến 27**, cả Apple Silicon (M1, M2, M3, M4…) và Intel. Đã thử trên máy thật với Mac Apple Silicon chạy macOS 15 trở lên; Mac Intel và macOS 13, 14 đang thử nghiệm.
 
 Đây là driver cộng đồng, **không do Canon phát hành**, và vẫn đang ở giai đoạn thử nghiệm. Không cần cài bộ Canon LBP3000/PhongBlack. Driver không thay driver Canon cũ, không đổi máy in mặc định và không thay CUPS của Apple.
 
@@ -10,8 +10,8 @@ Driver cho máy in **Canon LBP2900** cắm USB trực tiếp vào **Mac Apple Si
 
 | Yêu cầu | |
 |---|---|
-| Máy Mac | Apple Silicon. Chưa hỗ trợ Mac Intel |
-| macOS | 15 Sequoia, 26 hoặc 27 |
+| Máy Mac | Apple Silicon hoặc Intel (Mac Intel đang thử nghiệm) |
+| macOS | 13 Ventura, 14 Sonoma (đang thử nghiệm), 15 Sequoia, 26 hoặc 27 |
 | Máy in | Canon LBP2900 thường, nối USB trực tiếp. Chưa hỗ trợ LBP2900+ hoặc in qua mạng |
 
 Các bản cũ và file `SHA256SUMS` để đối chiếu nằm ở trang [Releases](https://github.com/abcdch1/Canon-2900-Driver/releases).
@@ -75,7 +75,7 @@ Lệnh này chỉ gỡ máy in và file của driver này, không đụng tới 
 
 - Đã in thử trên LBP2900 thật: v0.1.0 (03/10/2026), v0.1.5 và v0.1.7 trên macOS 15.7 (07/12/2026). Với v0.1.7 đã thử in nhiều trang, chọn thông báo tiếng Việt, tự xóa máy in trùng và tự hoàn tất lệnh in khi máy in trả lời chậm. In từ iPhone qua AirPrint đã thử thành công (08/12/2026) bằng cách quảng bá thủ công giống dịch vụ của v0.1.8.
 - Các bản đều qua kiểm thử tự động với máy in mô phỏng, gồm in nhiều lệnh liên tiếp và phục hồi khi máy in bị giữ bởi lệnh cũ.
-- Chưa thử: Mac Intel, LBP2900+, in qua mạng, nhiều LBP2900 cùng lúc. Việc tiếp tục lệnh in sau khi hết giấy còn cần thử thêm trên máy thật.
+- Chưa thử trên máy thật: Mac Intel, macOS 13 và 14 (đã qua kiểm thử tự động, phần Intel chạy qua Rosetta), LBP2900+, in qua mạng, nhiều LBP2900 cùng lúc. Việc tiếp tục lệnh in sau khi hết giấy còn cần thử thêm trên máy thật.
 
 Nếu bạn dùng thử, hãy báo kết quả (máy Mac, phiên bản macOS, in được hay không) ở trang [Issues](https://github.com/abcdch1/Canon-2900-Driver/issues) hoặc trong nhóm MacLife.
 
@@ -99,7 +99,7 @@ Chi tiết từng bản nằm trong [docs/releases](docs/releases).
 
 ### Build từ mã nguồn
 
-Cần Mac Apple Silicon và Xcode Command Line Tools. Không cần mạng: mã nguồn captdriver và CUPS đã nằm trong `third_party/source`.
+Cần Mac Apple Silicon và Xcode Command Line Tools; bản build chạy được trên cả Apple Silicon và Intel. Không cần mạng: mã nguồn captdriver và CUPS đã nằm trong `third_party/source`.
 
 ```sh
 make release
@@ -109,7 +109,7 @@ Bộ cài và mã nguồn tương ứng được tạo trong `dist/`. Bản tự
 
 | Lệnh | Việc làm |
 |---|---|
-| `make build` | Biên dịch filter, backend USB và PPD (deployment target macOS 15.0, arm64) |
+| `make build` | Biên dịch filter, backend USB và PPD (deployment target macOS 13.0, arm64 và x86_64) |
 | `make test` | Kiểm thử tự động với máy in mô phỏng; không cài gì và không gửi lệnh in thật |
 | `make package` | Build và đóng gói `.pkg` |
 | `make verify` | Kiểm tra gói: chữ ký, deployment target, PPD, payload và checksum |
