@@ -1,12 +1,12 @@
 # Cài driver Canon LBP2900
 
-Gói v0.1.11 dành cho **Mac chạy macOS 13 đến 27, Apple Silicon hoặc Intel** (Mac Intel và macOS 13, 14 đang thử nghiệm) và **Canon LBP2900 thường**, nối USB trực tiếp. Từ v0.1.4, bộ cài nhận macOS 15 (Sequoia) và hai binary yêu cầu tối thiểu macOS 15.0. Bản này giữ phiên USB giữa các lệnh in; bộ kiểm thử tự động với máy in mô phỏng đã chạy trên macOS 15.7.9 và 27.0.1. Từ v0.1.5, driver tự giải phóng lệnh in bị bỏ dở gây lỗi `CAPT: ReserveUnit failed (0x8c)`.
+Gói v0.1.11 dành cho **Mac chạy macOS 13 đến 27, Apple Silicon hoặc Intel** (đã in thử trên Mac Intel chạy macOS 13; macOS 14 chưa thử trên máy thật) và **Canon LBP2900 thường**, nối USB trực tiếp. Từ v0.1.4, bộ cài nhận macOS 15 (Sequoia) và hai binary yêu cầu tối thiểu macOS 15.0. Bản này giữ phiên USB giữa các lệnh in; bộ kiểm thử tự động với máy in mô phỏng đã chạy trên macOS 15.7.9 và 27.0.1. Từ v0.1.5, driver tự giải phóng lệnh in bị bỏ dở gây lỗi `CAPT: ReserveUnit failed (0x8c)`.
 
 ## Cài đặt
 
 1. Tải bộ cài [`Canon-LBP2900-ML-0.1.10.pkg`](https://github.com/abcdch1/Canon-2900-Driver/releases/download/v0.1.10/Canon-LBP2900-ML-0.1.10.pkg).
 2. Cắm USB, bật máy in và nạp giấy A4.
-3. Chờ các lệnh đang in hoàn tất, rồi mở `Canon-LBP2900-ML-0.1.10.pkg` và làm theo Installer. Có thể cài đè v0.1.0 đến v0.1.9.
+3. Chờ các lệnh đang in hoàn tất, rồi mở `Canon-LBP2900-ML-0.1.10.pkg` và làm theo Installer. Có thể cài đè v0.1.0 đến v0.1.10.
 4. Trong System Settings → Printers & Scanners, chọn **Canon LBP2900**.
 5. In một trang PDF A4, rồi thử PDF hai trang. Giữ lại hàng đợi cũ để có thể quay lại nếu cần.
 

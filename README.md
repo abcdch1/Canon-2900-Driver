@@ -1,17 +1,17 @@
 # Canon 2900 Driver - MacLife
 
-Driver cho máy in **Canon LBP2900** cắm USB trực tiếp vào **Mac chạy macOS 13 đến 27**, cả Apple Silicon (M1, M2, M3, M4…) và Intel. Đã thử trên máy thật với Mac Apple Silicon chạy macOS 15 trở lên; Mac Intel và macOS 13, 14 đang thử nghiệm.
+Driver cho máy in **Canon LBP2900** cắm USB trực tiếp vào **Mac chạy macOS 13 đến 27**, cả Apple Silicon (M1, M2, M3, M4…) và Intel. Đã in thử trên máy thật với Mac Apple Silicon chạy macOS 15 trở lên và Mac Intel chạy macOS 13; macOS 14 đang thử nghiệm.
 
 Đây là driver cộng đồng, **không do Canon phát hành**, và vẫn đang ở giai đoạn thử nghiệm. Không cần cài bộ Canon LBP3000/PhongBlack. Driver không thay driver Canon cũ, không đổi máy in mặc định và không thay CUPS của Apple.
 
 ## Tải về
 
-[**⬇ Tải Canon-LBP2900-ML-0.1.10.pkg**](https://github.com/abcdch1/Canon-2900-Driver/releases/download/v0.1.10/Canon-LBP2900-ML-0.1.10.pkg) (khoảng 120 KB)
+[**⬇ Tải Canon-LBP2900-ML-0.1.11.pkg**](https://github.com/abcdch1/Canon-2900-Driver/releases/download/v0.1.11/Canon-LBP2900-ML-0.1.11.pkg) (khoảng 180 KB)
 
 | Yêu cầu | |
 |---|---|
-| Máy Mac | Apple Silicon hoặc Intel (Mac Intel đang thử nghiệm) |
-| macOS | 13 Ventura, 14 Sonoma (đang thử nghiệm), 15 Sequoia, 26 hoặc 27 |
+| Máy Mac | Apple Silicon hoặc Intel |
+| macOS | 13 Ventura, 14 Sonoma (chưa thử trên máy thật), 15 Sequoia, 26 hoặc 27 |
 | Máy in | Canon LBP2900 thường, nối USB trực tiếp. Chưa hỗ trợ LBP2900+ hoặc in qua mạng |
 
 Các bản cũ và file `SHA256SUMS` để đối chiếu nằm ở trang [Releases](https://github.com/abcdch1/Canon-2900-Driver/releases).
@@ -19,7 +19,7 @@ Các bản cũ và file `SHA256SUMS` để đối chiếu nằm ở trang [Relea
 ## Cài đặt
 
 1. Cắm USB, bật máy in và nạp giấy A4.
-2. Mở file `Canon-LBP2900-ML-0.1.10.pkg` vừa tải.
+2. Mở file `Canon-LBP2900-ML-0.1.11.pkg` vừa tải.
 3. Bộ cài **chưa ký Developer ID**, nên lần đầu macOS sẽ chặn. Bấm **Xong**, vào **System Settings → Privacy & Security**, kéo xuống và bấm **Open Anyway** (Vẫn mở) cạnh tên bộ cài.
 4. Ở bước **Kiểu cài đặt** (Installation Type), chọn ngôn ngữ cho thông báo của máy in: giữ dấu chọn **Thông báo bằng tiếng Việt**, hoặc bỏ dấu chọn để dùng tiếng Anh.
 5. Làm theo Installer và nhập mật khẩu Mac khi được hỏi.
@@ -31,7 +31,7 @@ Muốn đổi ngôn ngữ hoặc bật, tắt AirPrint sau này, chỉ cần ch�
 Có thể cài bằng Terminal thay cho bước 2–5 (không bị chặn bởi Gatekeeper; thông báo mặc định bằng tiếng Việt):
 
 ```sh
-sudo /usr/sbin/installer -pkg ~/Downloads/Canon-LBP2900-ML-0.1.10.pkg -target /
+sudo /usr/sbin/installer -pkg ~/Downloads/Canon-LBP2900-ML-0.1.11.pkg -target /
 ```
 
 Có thể cài đè lên mọi bản cũ (v0.1.0 trở đi) sau khi các lệnh đang in đã xong.
@@ -75,7 +75,8 @@ Lệnh này chỉ gỡ máy in và file của driver này, không đụng tới 
 
 - Đã in thử trên LBP2900 thật: v0.1.0 (03/10/2026), v0.1.5 và v0.1.7 trên macOS 15.7 (07/12/2026). Với v0.1.7 đã thử in nhiều trang, chọn thông báo tiếng Việt, tự xóa máy in trùng và tự hoàn tất lệnh in khi máy in trả lời chậm. In từ iPhone qua AirPrint đã thử thành công (08/12/2026) bằng cách quảng bá thủ công giống dịch vụ của v0.1.8.
 - Các bản đều qua kiểm thử tự động với máy in mô phỏng, gồm in nhiều lệnh liên tiếp và phục hồi khi máy in bị giữ bởi lệnh cũ.
-- Chưa thử trên máy thật: Mac Intel, macOS 13 và 14 (đã qua kiểm thử tự động, phần Intel chạy qua Rosetta), LBP2900+, in qua mạng, nhiều LBP2900 cùng lúc. Việc tiếp tục lệnh in sau khi hết giấy còn cần thử thêm trên máy thật.
+- Đã in thử v0.1.11 trên Mac Intel chạy macOS 13 (15/12/2026).
+- Chưa thử trên máy thật: macOS 14, Mac Apple Silicon chạy macOS 13 (đã qua kiểm thử tự động), LBP2900+, in qua mạng, nhiều LBP2900 cùng lúc. Việc tiếp tục lệnh in sau khi hết giấy còn cần thử thêm trên máy thật.
 
 Nếu bạn dùng thử, hãy báo kết quả (máy Mac, phiên bản macOS, in được hay không) ở trang [Issues](https://github.com/abcdch1/Canon-2900-Driver/issues) hoặc trong nhóm MacLife.
 
@@ -83,6 +84,7 @@ Nếu bạn dùng thử, hãy báo kết quả (máy Mac, phiên bản macOS, in
 
 | Bản | Thay đổi chính |
 |---|---|
+| 0.1.11 | Hỗ trợ Mac Intel và macOS 13, 14; một bộ cài dùng chung cho Apple Silicon và Intel |
 | 0.1.10 | AirPrint không còn bị từ chối sau khi macOS tự đặt lại danh sách người dùng của máy in chia sẻ |
 | 0.1.9 | Báo đúng khổ giấy đã chọn (A5, Letter, Legal…) cho máy in; trước đây luôn báo A4 |
 | 0.1.8 | In từ iPhone, iPad qua AirPrint (lựa chọn khi cài) |
